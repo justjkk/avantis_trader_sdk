@@ -379,6 +379,35 @@
     },
     {
       "type": "function",
+      "name": "getLiquidationPrice",
+      "inputs": [
+        {
+          "name": "trader",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "pairIndex",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "index",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "liquidationPrice",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
       "name": "getLongShortRatios",
       "inputs": [],
       "outputs": [
@@ -439,12 +468,341 @@
     },
     {
       "type": "function",
+      "name": "getPendingOrder",
+      "inputs": [
+        {
+          "name": "_trader",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "pendingOrders",
+          "type": "tuple[]",
+          "internalType": "struct IMulticall.AggregatedPendingOrder[]",
+          "components": [
+            {
+              "name": "orderId",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "orderInfo",
+              "type": "tuple",
+              "internalType": "struct ITradingStorage.PendingMarketOrder",
+              "components": [
+                {
+                  "name": "trade",
+                  "type": "tuple",
+                  "internalType": "struct ITradingStorage.Trade",
+                  "components": [
+                    {
+                      "name": "trader",
+                      "type": "address",
+                      "internalType": "address"
+                    },
+                    {
+                      "name": "pairIndex",
+                      "type": "uint256",
+                      "internalType": "uint256"
+                    },
+                    {
+                      "name": "index",
+                      "type": "uint256",
+                      "internalType": "uint256"
+                    },
+                    {
+                      "name": "initialPosToken",
+                      "type": "uint256",
+                      "internalType": "uint256"
+                    },
+                    {
+                      "name": "positionSizeUSDC",
+                      "type": "uint256",
+                      "internalType": "uint256"
+                    },
+                    {
+                      "name": "openPrice",
+                      "type": "uint256",
+                      "internalType": "uint256"
+                    },
+                    {
+                      "name": "buy",
+                      "type": "bool",
+                      "internalType": "bool"
+                    },
+                    {
+                      "name": "leverage",
+                      "type": "uint256",
+                      "internalType": "uint256"
+                    },
+                    {
+                      "name": "tp",
+                      "type": "uint256",
+                      "internalType": "uint256"
+                    },
+                    {
+                      "name": "sl",
+                      "type": "uint256",
+                      "internalType": "uint256"
+                    },
+                    {
+                      "name": "timestamp",
+                      "type": "uint256",
+                      "internalType": "uint256"
+                    }
+                  ]
+                },
+                {
+                  "name": "block",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                },
+                {
+                  "name": "wantedPrice",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                },
+                {
+                  "name": "slippageP",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
       "name": "getPositions",
       "inputs": [
         {
           "name": "userAddress",
           "type": "address",
           "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "tuple[]",
+          "internalType": "struct IMulticall.AggregatedTrade[]",
+          "components": [
+            {
+              "name": "trade",
+              "type": "tuple",
+              "internalType": "struct ITradingStorage.Trade",
+              "components": [
+                {
+                  "name": "trader",
+                  "type": "address",
+                  "internalType": "address"
+                },
+                {
+                  "name": "pairIndex",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                },
+                {
+                  "name": "index",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                },
+                {
+                  "name": "initialPosToken",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                },
+                {
+                  "name": "positionSizeUSDC",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                },
+                {
+                  "name": "openPrice",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                },
+                {
+                  "name": "buy",
+                  "type": "bool",
+                  "internalType": "bool"
+                },
+                {
+                  "name": "leverage",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                },
+                {
+                  "name": "tp",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                },
+                {
+                  "name": "sl",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                },
+                {
+                  "name": "timestamp",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                }
+              ]
+            },
+            {
+              "name": "tradeInfo",
+              "type": "tuple",
+              "internalType": "struct ITradingStorage.TradeInfo",
+              "components": [
+                {
+                  "name": "openInterestUSDC",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                },
+                {
+                  "name": "tpLastUpdated",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                },
+                {
+                  "name": "slLastUpdated",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                },
+                {
+                  "name": "beingMarketClosed",
+                  "type": "bool",
+                  "internalType": "bool"
+                },
+                {
+                  "name": "lossProtection",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                }
+              ]
+            },
+            {
+              "name": "rolloverFee",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "liquidationPrice",
+              "type": "uint256",
+              "internalType": "uint256"
+            }
+          ]
+        },
+        {
+          "name": "",
+          "type": "tuple[]",
+          "internalType": "struct IMulticall.AggregatedOrder[]",
+          "components": [
+            {
+              "name": "order",
+              "type": "tuple",
+              "internalType": "struct ITradingStorage.OpenLimitOrder",
+              "components": [
+                {
+                  "name": "trader",
+                  "type": "address",
+                  "internalType": "address"
+                },
+                {
+                  "name": "pairIndex",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                },
+                {
+                  "name": "index",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                },
+                {
+                  "name": "positionSize",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                },
+                {
+                  "name": "buy",
+                  "type": "bool",
+                  "internalType": "bool"
+                },
+                {
+                  "name": "leverage",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                },
+                {
+                  "name": "tp",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                },
+                {
+                  "name": "sl",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                },
+                {
+                  "name": "price",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                },
+                {
+                  "name": "slippageP",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                },
+                {
+                  "name": "block",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                },
+                {
+                  "name": "executionFee",
+                  "type": "uint256",
+                  "internalType": "uint256"
+                }
+              ]
+            },
+            {
+              "name": "liquidationPrice",
+              "type": "uint256",
+              "internalType": "uint256"
+            }
+          ]
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "getPositionsForPairIndexes",
+      "inputs": [
+        {
+          "name": "userAddress",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "startPairIndex",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "endPairIndex",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "maxTradesPerPair",
+          "type": "uint256",
+          "internalType": "uint256"
         }
       ],
       "outputs": [
